@@ -445,21 +445,83 @@ The models were found, license-checked, scaled to their real size and compressed
     placeholder: true,
   },
   {
-    slug: 'gradient-reel',
+    slug: 'everest-1996',
     channel: 8,
-    name: 'Gradient Reel',
-    blurb: 'Motion reel · video',
-    title: 'Gradient Reel: colour in motion',
-    summary: 'A short reel of slowly shifting gradients, made as a backdrop for live events.',
-    role: 'Motion design',
-    year: 2022,
-    tech: ['GLSL', 'ffmpeg'],
-    tv: { type: 'video', src: ['/media/test/gradient-reel.mp4', '/media/test/gradient-reel.webm'], poster: 'poster.jpg' },
-    music: '/media/music/gradient-reel.mp3',
-    hero: 'poster.jpg',
-    video: { src: ['/media/test/gradient-reel.mp4', '/media/test/gradient-reel.webm'], poster: 'poster.jpg' },
-    alt: { 'poster.jpg': 'Soft bands of colour drifting across the frame' },
-    story: `Placeholder story. A backdrop reel for a stage: slow gradients written as a shader, rendered out and encoded small enough to loop from a phone.`,
+    name: 'Everest 1996',
+    blurb: 'Interactive 3D account · web',
+    title: 'Everest 1996: the May 1996 disaster on the South Col route',
+    summary: 'An interactive 3D account of the May 1996 Everest disaster: the route, the camps, the two guided teams and the people involved, hour by hour, with sources.',
+    role: 'Research, design and development',
+    year: 2026,
+    credits: ['Terrain: Copernicus GLO-30 DEM © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA'],
+    tech: ['JavaScript', 'three.js', 'camera-controls', 'three-mesh-bvh', 'Sass', 'Vite', 'Playwright'],
+    links: { live: 'https://jugglingjon.github.io/everest/', repo: 'https://github.com/jugglingjon/everest' },
+    tv: { type: 'slideshow', slides: ['tv-1.webp', 'tv-2.webp', 'tv-3.webp', 'tv-4.webp', 'tv-5.webp'] },
+    music: '/media/music/everest-1996.mp3',
+    hero: 'hero.webp',
+    share: 'share.jpg',
+    gallery: [
+      {
+        src: 'overview.webp',
+        alt: 'The Everest massif as a relief model on a parchment backdrop, with Everest, Lhotse, Nuptse, Changtse and Pumori labelled with their heights, Base Camp marked, and numbered event markers on the route',
+        caption: 'The massif, from the Copernicus elevation data',
+      },
+      {
+        src: 'summit-day.webp',
+        alt: 'Summit day at 13:07 on 10 May: the upper mountain from the South Col to the summit, climbers grouped by team in blue circles and orange diamonds along the route, and a story card reading First to the top',
+        caption: 'Summit day, with the climbers placed by the accounts',
+      },
+      {
+        src: 'storm.webp',
+        alt: 'The same slopes at 18:00 on 10 May in the storm: grey light, snow across the view, the summit in cloud, and a story card reading The blizzard',
+        caption: 'The storm, as the accounts record it',
+      },
+      {
+        src: 'night.webp',
+        alt: 'The South Col at midnight on 11 May in the night colours: deep blue terrain, the route lit, and a story card reading A break in the clouds',
+        caption: 'Night, in the twilight colours',
+      },
+      {
+        src: 'event.webp',
+        alt: 'An event card for First to the top: the time, place and altitude, a short account, the people involved by team, and links to its sources',
+        caption: 'Each event: who was there, and the sources',
+      },
+      {
+        src: 'follow.webp',
+        alt: "Following Anatoli Boukreev: his card with his role, a short biography and key moments, and his path highlighted on the mountain while everyone else fades",
+        caption: 'Following one person through the story',
+      },
+      {
+        src: 'teams.webp',
+        alt: 'The Teams panel: Adventure Consultants with its guides and clients, each with their role and whether they reached the summit or turned back, and filters for everyone, summited, turned back and died',
+        caption: 'Everyone, by team and role',
+      },
+      {
+        src: 'intro.webp',
+        alt: 'The introduction a first-time visitor sees: what the map covers, a content note that it is about the deaths of real people and that accounts sometimes disagree, and how to use it',
+        caption: 'The introduction and content note',
+      },
+      {
+        src: 'text-timeline.webp',
+        alt: 'The text timeline page: a contents list of thirteen chapters beside the opening, Everest, May 1996, with its content note and a link back to the 3D map',
+        caption: 'The whole story as text, no 3D needed',
+      },
+    ],
+    alt: {
+      'tv-1.webp': 'Everest 1996, an interactive 3D account: the May 1996 disaster on the South Col route, above a relief model of the Everest massif',
+      'tv-2.webp': 'On the real mountain, as it happened: the upper mountain on summit day, with climbers placed along the route and a story card',
+      'tv-3.webp': 'The sky follows the story clock: the route in the storm at 18:00 on 10 May, and at midnight in a brief clearing',
+      'tv-4.webp': 'Who was there, and the sources: an event card listing the people involved and its sources, beside the summit',
+      'tv-5.webp': 'Or read the whole story as text: the text timeline page with its contents and content note',
+      'hero.webp': 'Everest 1996, an interactive 3D account, beside a relief model of the Everest massif',
+    },
+    story: `Everest 1996 is an interactive 3D account of the May 1996 disaster on Mount Everest, when a storm caught climbers high on the mountain and eight people died. It follows the two guided expeditions at the centre of the story, Adventure Consultants and Mountain Madness, and the others whose paths crossed theirs, on a relief model of the real mountain built from satellite elevation data.
+
+The story runs from 6 to 13 May, event by event. A narrative camera frames each of its 39 events as the clock moves, the climbers' paths are drawn in team colours as time passes, and the light and weather follow the clock: the real sun position over Everest by day, and the storm as the accounts describe it, from the first snow on the afternoon of 10 May to the clearing two days later. Free Look lets you explore on your own, and Follow keeps one person in view.
+
+Every event says who was involved, links its sources and notes where accounts differ, and positions between documented points are marked as estimated or reconstructed. A content note opens the map, and the whole story is also a plain text timeline that needs no 3D at all, with a page of every source and credit.
+
+It's built with three.js and plain JavaScript on Vite, on terrain from the Copernicus GLO-30 elevation model with the summits corrected to their published heights. Keyboard and screen-reader support, reduced motion, lighter rendering for phones and tablets, and Playwright tests on desktop, Android, iPad and iPhone are all part of it.`,
     placeholder: true,
   },
   {

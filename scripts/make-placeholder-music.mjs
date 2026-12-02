@@ -46,10 +46,7 @@ const VOICES = {
   chip: { wave: WAVES.pulse(0.25), a: 0.002, d: 0.1, s: 0.55, r: 0.05, gain: 0.16, vibrato: [5.5, 0.004], echo: 0.5 },
   chipThin: { wave: WAVES.pulse(0.125), a: 0.001, d: 0.06, s: 0.4, r: 0.03, gain: 0.11 },
   chipBass: { wave: WAVES.tri, a: 0.002, d: 0.2, s: 0.8, r: 0.03, gain: 0.42 },
-  bass: { wave: WAVES.saw, a: 0.003, d: 0.15, s: 0.6, r: 0.05, gain: 0.32, cutoff: 260, cutoffEnv: 900, cutoffDecay: 0.08 },
   sub: { wave: WAVES.sine, a: 0.01, d: 0.4, s: 0.85, r: 0.1, gain: 0.4 },
-  lead: { wave: WAVES.saw, a: 0.02, d: 0.3, s: 0.7, r: 0.15, gain: 0.11, cutoff: 1900, detune: [-5, 5], vibrato: [5, 0.005], echo: 0.6 },
-  pad: { wave: WAVES.saw, a: 0.6, d: 1, s: 0.8, r: 0.9, gain: 0.05, cutoff: 1100, detune: [-12, -4, 4, 12] },
   epiano: { wave: WAVES.epiano, a: 0.003, d: 0.9, s: 0.25, r: 0.3, gain: 0.09, tremolo: [4.5, 0.15], echo: 0.25 },
   bell: { wave: WAVES.bell, a: 0.002, d: 0.6, s: 0.0, r: 0.4, gain: 0.07, echo: 0.8 },
 };
@@ -136,8 +133,6 @@ function drum(kind, buf, offset, vel) {
         s.phase += (45 + 120 * Math.exp(-t / 0.03)) / RATE;
         return 0.9 * Math.sin(TAU * s.phase) * Math.exp(-t / 0.16) + 0.15 * noise() * Math.exp(-t / 0.003);
       });
-    case 'gated': // the big 80s gated-reverb snare
-      return write(0.42, (t, s) => (t < 0.32 ? 0.38 * highpass(noise(), s) * (0.4 + 0.6 * Math.exp(-t / 0.06)) : 0) + 0.35 * Math.sin(TAU * 180 * t) * Math.exp(-t / 0.06));
     case 'hat':
       return write(0.08, (t, s) => 0.16 * highpass(highpass(noise(), s), { prev: 0 }) * Math.exp(-t / 0.018));
     case 'brush':
@@ -187,27 +182,6 @@ function gameOfLife() {
     [[0, 'G5', 2], [4, 'E5', 2], [6, 'G5', 2], [8, 'C6', 8]],
     [[0, 'B5', 2], [2, 'A5', 2], [4, 'G5', 4], [8, 'D5', 4], [12, 'B4', 4]]];
   tune.forEach((notes, bar) => phrase(song, 'chip', (bar + 4) * 16, notes));
-  return song;
-}
-
-// Gradient Reel: synthwave, all neon and gated snares. F minor, 92 bpm.
-function gradientReel() {
-  const song = createSong({ bpm: 92, bars: 8 });
-  const chords = [['F3', 'Ab3', 'C4'], ['F3', 'Ab3', 'Db4'], ['Eb3', 'Ab3', 'C4'], ['Eb3', 'G3', 'Bb3']];
-  const roots = ['F1', 'Db1', 'Ab1', 'Eb1'];
-  each(8, (bar, b) => {
-    const i = bar % 4;
-    song.chord('pad', b, chords[i], 16);
-    for (let s = 0; s < 16; s += 2) song.note('bass', b + s, midi(roots[i]) + 12, 1.7);
-    [0, 8].forEach((s) => song.hit('kick', b + s));
-    [4, 12].forEach((s) => song.hit('gated', b + s));
-    [2, 6, 10, 14].forEach((s) => song.hit('hat', b + s, 0.8));
-  });
-  const melody = [[[0, 'C5', 8], [8, 'Ab4', 4], [12, 'F4', 4]],
-    [[0, 'F4', 8], [8, 'Ab4', 4], [12, 'Db5', 4]],
-    [[0, 'C5', 12], [12, 'Eb5', 4]],
-    [[0, 'Bb4', 8], [8, 'G4', 8]]];
-  [...melody, ...melody.slice(0, 3), [[0, 'Bb4', 4], [4, 'C5', 12]]].forEach((notes, bar) => phrase(song, 'lead', bar * 16, notes));
   return song;
 }
 
@@ -274,7 +248,6 @@ function wav(samples) {
 
 const SONGS = {
   'game-of-life': gameOfLife,
-  'gradient-reel': gradientReel,
   forecast,
 };
 

@@ -17,7 +17,4 @@ encode() {
 encode life \
   "life=s=160x120:mold=10:r=15:ratio=0.12:death_color=#1a0a2e:life_color=#ff4fa3,scale=640:480:flags=neighbor" 10
 
-encode gradient-reel \
-  "gradients=s=640x480:rate=30:n=5:speed=0.015:type=spiral:c0=0xff3ea5:c1=0x3ef0ff:c2=0x1a0a2e:c3=0xffd23f:c4=0x7c3aed" 12
-
 ls -lh public/media/test
